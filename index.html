@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Paula ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="welcome-screen" onclick="startExperience()">
+        <div class="welcome-content">
+            <h1>Para Paula</h1>
+            <p>Toca la pantalla para comenzar nuestra historia...</p>
+            <div class="heart-beat">❤️</div>
+        </div>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="musica.mp3" type="audio/mp3">
+    </audio>
+
+    <button class="music-btn" onclick="toggleMusic()">
+        🎵 Música
+    </button>
+
+    <div class="hearts-container" id="hearts"></div>
+
+    <div class="container">
+        <div class="cube-wrapper">
+            <div class="cube" id="cube">
+                <div class="face front"><img src="Foto 1.jpg"><div class="caption">Mi casualidad favorita ✨</div></div>
+                <div class="face back"><img src="Foto 2.jpg"><div class="caption">Contigo todo es luz ☀️</div></div>
+                <div class="face right"><img src="Foto 3.jpg"><div class="caption">Mi lugar seguro 🏡</div></div>
+                <div class="face left"><img src="Foto 4.jpg"><div class="caption">Te elijo hoy y siempre ❤️</div></div>
+                <div class="face top"><img src="Foto 5.jpg"><div class="caption">Tu risa es mi melodía 🎶</div></div>
+                <div class="face bottom"><img src="Foto 6.jpg"><div class="caption">Gracias por existir 🙏</div></div>
+            </div>
+        </div>
+
+        <div class="content">
+            <h1 class="title">Paula</h1>
+            <p class="phrase" id="love-phrase">Eres el verso más bonito de mi poema...</p>
+            <button class="btn-surprise" onclick="showSurprise()">🎁 Tengo algo para ti</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay">
+        <div class="modal">
+            <img src="Foto 7.jpg" class="modal-img">
+            <h2>Mi amada Paula...</h2>
+            <p id="typewriter-text"></p> 
+            <p class="signature">Eternamente tuyo.</p>
+            <button onclick="closeSurprise()">Volver al cubo</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

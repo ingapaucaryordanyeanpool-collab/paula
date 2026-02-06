@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap');
+
+/* --- VARIABLES PARA CONTROL FÁCIL --- */
+:root {
+    --cube-size: 250px; /* Tamaño en Laptop */
+    --cube-mobile: 140px; /* Tamaño en Celular */
+    --primary: #ff1493; /* Rosa fuerte */
+    --glow: rgba(255, 20, 147, 0.6);
+}
+
+/* --- CONFIGURACIÓN GENERAL --- */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #1a0b2e, #000000);
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    color: white;
+    user-select: none; /* Evita que se seleccione el texto al arrastrar */
+}
+
+/* --- PANTALLA DE BIENVENIDA --- */
+#welcome-screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: black;
+    z-index: 5000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: opacity 1s ease;
+}
+
+.welcome-content { text-align: center; padding: 20px; }
+.welcome-content h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem; /* Ajustable */
+    color: var(--primary);
+    margin: 0;
+    animation: glowText 2s infinite alternate;
+}
+
+@keyframes glowText {
+    from { text-shadow: 0 0 10px var(--glow); }
+    to { text-shadow: 0 0 25px var(--primary), 0 0 10px white; }
+}
+
+.heart-beat { font-size: 4rem; margin-top: 20px; animation: beat 1s infinite; }
+@keyframes beat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* --- BOTÓN DE MÚSICA --- */
+.music-btn {
+    position: fixed;
+    top: 20px; right: 20px;
+    z-index: 100;
+    background: rgba(255, 105, 180, 0.1);
+    border: 1px solid var(--primary);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+}
+
+/* --- ESCENARIO 3D --- */
+.container {
+    perspective: 1000px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.cube-wrapper {
+    width: var(--cube-size);
+    height: var(--cube-size);
+    position: relative;
+    margin-bottom: 40px; /* Espacio entre cubo y texto */
+}
+
+.cube {
+    width: 100%; height: 100%;
+    position: absolute;
+    transform-style: preserve-3d;
+    animation: giro 18s infinite linear;
+    transform: rotateX(-20deg) rotateY(20deg);
+    cursor: grab;
+}
+
+.cube:active { cursor: grabbing; }
+
+@keyframes giro {
+    0% { transform: rotateX(-20deg) rotateY(0deg); }
+    100% { transform: rotateX(-20deg) rotateY(360deg); }
+}
+
+/* --- CARAS DEL CUBO --- */
+.face {
+    position: absolute;
+    width: var(--cube-size);
+    height: var(--cube-size);
+    border: 2px solid rgba(255, 105, 180, 0.5);
+    background: rgba(0, 0, 0, 0.85);
+    box-shadow: 0 0 20px var(--glow);
+    /* Detalle extra: Brillo interno */
+    box-shadow: inset 0 0 30px rgba(255, 20, 147, 0.2); 
+}
+
+.face img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.9;
+    transition: opacity 0.3s;
+}
+
+/* POSICIONES (CÁLCULO AUTOMÁTICO PARA LAPTOP) */
+.front  { transform: translateZ(calc(var(--cube-size) / 2)); }
+.back   { transform: rotateY(180deg) translateZ(calc(var(--cube-size) / 2)); }
+.right  { transform: rotateY(90deg) translateZ(calc(var(--cube-size) / 2)); }
+.left   { transform: rotateY(-90deg) translateZ(calc(var(--cube-size) / 2)); }
+.top    { transform: rotateX(90deg) translateZ(calc(var(--cube-size) / 2)); }
+.bottom { transform: rotateX(-90deg) translateZ(calc(var(--cube-size) / 2)); }
+
+.caption {
+    position: absolute;
+    bottom: 0; width: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    color: #fff;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+    padding: 10px 0;
+    text-align: center;
+    pointer-events: none;
+}
+
+/* --- TEXTOS Y BOTONES --- */
+.content { text-align: center; position: relative; z-index: 20; }
+
+.title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4rem;
+    margin: 0;
+    text-shadow: 0 0 15px var(--primary);
+    line-height: 1;
+}
+
+.phrase {
+    color: #ffb6c1;
+    font-style: italic;
+    min-height: 30px;
+    margin-top: 10px;
+    font-size: 1.1rem;
+    padding: 0 20px;
+}
+
+.btn-surprise {
+    background: linear-gradient(45deg, var(--primary), #ff69b4);
+    border: none;
+    padding: 12px 30px;
+    color: white;
+    font-size: 1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 0 20px var(--glow);
+    transition: transform 0.2s;
+    animation: pulseBtn 2s infinite;
+}
+
+@keyframes pulseBtn {
+    0% { box-shadow: 0 0 0 0 rgba(255, 20, 147, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(255, 20, 147, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 20, 147, 0); }
+}
+
+/* --- VENTANA MODAL --- */
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.95);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+.modal {
+    background: #fff;
+    color: #333;
+    padding: 25px;
+    border-radius: 15px;
+    max-width: 90%;
+    width: 320px;
+    text-align: center;
+    border: 3px solid var(--primary);
+}
+.modal-img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary); margin-bottom: 15px; }
+.modal h2 { font-family: 'Dancing Script', cursive; color: var(--primary); font-size: 2rem; margin: 0; }
+.signature { font-family: 'Dancing Script', cursive; font-size: 1.5rem; color: var(--primary); margin-top: 15px; }
+.modal button { margin-top: 15px; padding: 10px 25px; background: #333; color: white; border: none; border-radius: 5px; }
+
+/* --- EFECTOS DE FONDO --- */
+.hearts-container { position: absolute; width: 100%; height: 100%; pointer-events: none; }
+.heart { position: absolute; color: var(--primary); top: -10vh; animation: fall linear forwards; opacity: 0.6; }
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+/* =========================================
+   AQUÍ ESTÁ LA MAGIA RESPONSIVA (CELULARES)
+   ========================================= */
+@media (max-width: 600px) {
+    /* Reducimos el tamaño del cubo */
+    .cube-wrapper {
+        width: var(--cube-mobile);
+        height: var(--cube-mobile);
+    }
+    
+    .face {
+        width: var(--cube-mobile);
+        height: var(--cube-mobile);
+    }
+
+    /* Recalculamos posiciones para el tamaño móvil */
+    .front  { transform: translateZ(calc(var(--cube-mobile) / 2)); }
+    .back   { transform: rotateY(180deg) translateZ(calc(var(--cube-mobile) / 2)); }
+    .right  { transform: rotateY(90deg) translateZ(calc(var(--cube-mobile) / 2)); }
+    .left   { transform: rotateY(-90deg) translateZ(calc(var(--cube-mobile) / 2)); }
+    .top    { transform: rotateX(90deg) translateZ(calc(var(--cube-mobile) / 2)); }
+    .bottom { transform: rotateX(-90deg) translateZ(calc(var(--cube-mobile) / 2)); }
+
+    /* Ajustamos textos para que no se vean gigantes */
+    .title { font-size: 3rem; }
+    .phrase { font-size: 0.9rem; }
+    .welcome-content h1 { font-size: 2.5rem; }
+    
+    /* El botón de música se hace un poco más pequeño */
+    .music-btn { padding: 5px 10px; font-size: 0.8rem; }
+}
